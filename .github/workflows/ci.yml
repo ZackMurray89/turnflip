@@ -44,5 +44,8 @@ jobs:
       - name: Check formatting
         run: pnpm format:check
 
+      - name: Lint repository
+        run: pnpm lint:root
+
       - name: Verify Turborepo
         run: pnpm exec turbo --version

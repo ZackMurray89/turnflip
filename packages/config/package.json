@@ -7,6 +7,23 @@
     "./typescript/base.json": "./typescript/base.json",
     "./typescript/nextjs.json": "./typescript/nextjs.json",
     "./typescript/library.json": "./typescript/library.json",
-    "./typescript/node.json": "./typescript/node.json"
+    "./typescript/node.json": "./typescript/node.json",
+    "./eslint/base": "./eslint/base.mjs",
+    "./eslint/library": "./eslint/library.mjs",
+    "./eslint/node": "./eslint/node.mjs"
+  },
+  "dependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "typescript-eslint": "^8.75.0"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3"
+  },
+  "peerDependencies": {
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3"
   }
 }
