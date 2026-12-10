@@ -1,5 +1,6 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
+  "globalDependencies": ["packages/config/typescript/*.json"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
