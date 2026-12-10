@@ -13,6 +13,13 @@ updates:
 
     open-pull-requests-limit: 5
 
+    # Temporarily prevent TypeScript major upgrades
+    # until typescript-eslint supports TypeScript 7.
+    ignore:
+      - dependency-name: "typescript"
+        update-types:
+          - "version-update:semver-major"
+
     commit-message:
       prefix: "chore"
       include: "scope"

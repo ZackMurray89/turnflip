@@ -1,6 +1,10 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
-  "globalDependencies": ["packages/config/typescript/*.json"],
+  "globalDependencies": [
+    "packages/config/typescript/*.json",
+    "packages/config/eslint/*.mjs",
+    "eslint.config.mjs"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
