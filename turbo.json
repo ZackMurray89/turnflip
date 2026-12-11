@@ -3,6 +3,7 @@
   "globalDependencies": [
     "packages/config/typescript/*.json",
     "packages/config/eslint/*.mjs",
+    "packages/config/vitest/*.mjs",
     "eslint.config.mjs"
   ],
   "tasks": {
@@ -21,7 +22,16 @@
       "dependsOn": ["^typecheck"]
     },
     "test": {
-      "outputs": ["coverage/**"]
+      "dependsOn": ["^test"],
+      "outputs": []
+    },
+    "test:watch": {
+      "cache": false,
+      "persistent": true
+    },
+    "test:coverage": {
+      "dependsOn": ["^test"],
+      "outputs": ["converge/**"]
     }
   }
 }
