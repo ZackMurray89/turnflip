@@ -22,3 +22,6 @@ pnpm-debug.log*
 !.vscode/settings.json
 
 *.tsbuildinfo
+
+# Husky generated files
+.husky/_/
