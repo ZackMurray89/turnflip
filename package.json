@@ -12,14 +12,18 @@
     "lint": "pnpm lint:root && turbo run lint",
     "lint:root": "eslint \"*.mjs\" \"packages/config/**/*.mjs\" --max-warnings 0",
     "lint:fix": "eslint . --fix",
+    "lint:staged": "lint-staged",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "devDependencies": {
     "@turnflip/config": "workspace:*",
     "eslint": "^10.16.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "turbo": "^2.11.14",
     "typescript": "^6.0.3"
