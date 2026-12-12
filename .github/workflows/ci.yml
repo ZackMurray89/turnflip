@@ -59,7 +59,13 @@ jobs:
         run: pnpm format:check
 
       - name: Lint repository
-        run: pnpm lint:root
+        run: pnpm lint
 
-      - name: Verify Turborepo
-        run: pnpm exec turbo --version
+      - name: Generate Next.js route types
+        run: pnpm --filter @turnflip/web exec next typegen
+
+      - name: Type check
+        run: pnpm typecheck
+
+      - name: Build applications
+        run: pnpm build

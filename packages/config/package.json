@@ -10,12 +10,14 @@
     "./typescript/node.json": "./typescript/node.json",
     "./eslint/base": "./eslint/base.mjs",
     "./eslint/library": "./eslint/library.mjs",
+    "./eslint/nextjs": "./eslint/nextjs.mjs",
     "./eslint/node": "./eslint/node.mjs",
     "./vitest/base": "./vitest/base.mjs",
     "./vitest/node": "./vitest/node.mjs"
   },
   "dependencies": {
     "@eslint/js": "^10.0.1",
+    "eslint-config-next": "^16.5.1",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.0",
     "typescript-eslint": "^8.75.0"
