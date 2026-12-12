@@ -1,23 +1,38 @@
+import { ThemeSwitcher } from "@/components/shared/theme-switcher";
+import { DesignSystemPreview } from "@/components/shared/design-system-preview";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+
 export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-6">
-      <div className="max-w-2xl space-y-6 text-center">
-        <p className="text-sm font-medium tracking-widest text-emerald-400 uppercase">
-          A new way to play
-        </p>
+    <main className="mx-auto min-h-screen max-w-6xl space-y-10 px-6 py-10">
+      <header className="flex items-center justify-between">
+        <div className="space-y-1">
+          <h1 className="text-3xl font-bold tracking-tight">
+            Turn<span className="text-primary">Flip</span>
+          </h1>
 
-        <h1 className="text-6xl font-bold tracking-tight sm:text-8xl">
-          Turn<span className="text-emerald-400">Flip</span>
-        </h1>
+          <p className="text-sm text-muted-foreground">Design system preview</p>
+        </div>
 
-        <p className="text-lg leading-relaxed text-zinc-400">
+        <ThemeSwitcher />
+      </header>
+
+      <Separator />
+
+      <section className="space-y-4">
+        <Badge variant="secondary">In development</Badge>
+
+        <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
+          Your next move starts here.
+        </h2>
+
+        <p className="max-w-2xl text-lg text-muted-foreground">
           Your favorite games. New challenges. Real connections. Always free to play.
         </p>
+      </section>
 
-        <div className="inline-flex rounded-full border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm text-zinc-400">
-          Currently in development
-        </div>
-      </div>
+      <DesignSystemPreview />
     </main>
   );
 }
