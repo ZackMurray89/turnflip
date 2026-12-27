@@ -64,8 +64,11 @@ jobs:
       - name: Generate Next.js route types
         run: pnpm --filter @turnflip/web exec next typegen
 
-      - name: Type check
+      - name: Type TypeScript checks
         run: pnpm typecheck
+
+      - name: Run unit test
+        run: pnpm test
 
       - name: Build applications
         run: pnpm build

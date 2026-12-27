@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 
 import { AppNavigation } from "@/components/layout/app-navigation";
 import { Brand } from "@/components/shared/brand";
@@ -59,7 +59,9 @@ export function MobileNavigation() {
         </SheetHeader>
 
         <div className="min-h-0 flex-1 overflow-y-auto">
-          <AppNavigation className="p-4" onNavigate={() => setOpen(false)} />
+          <Suspense fallback={null}>
+            <AppNavigation className="p-4" onNavigate={() => setOpen(false)} />
+          </Suspense>
         </div>
       </SheetContent>
     </Sheet>

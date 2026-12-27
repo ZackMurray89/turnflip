@@ -1,0 +1,21 @@
+{
+  "name": "@turnflip/game-registry",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Framework-independent game metadata and discovery utilities for TurnFlip.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "devDependencies": {
+    "@turnflip/config": "workspace:*"
+  }
+}

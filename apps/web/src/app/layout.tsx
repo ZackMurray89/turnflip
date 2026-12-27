@@ -1,6 +1,9 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+
+import { Geist, Geist_Mono } from "next/font/google";
+
+import { getSiteUrl, SITE_CONFIG } from "@/config/site";
 
 import { AppProviders } from "@/providers/app-providers";
 
@@ -18,14 +21,43 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
+  ...(siteUrl ? { metadataBase: siteUrl } : {}),
   title: {
-    default: "TurnFlip",
-    template: "%s | TurnFlip",
+    default: SITE_CONFIG.name,
+    template: `%s | ${SITE_CONFIG.name}`,
   },
-  description:
-    "Play your favorite games, discover new challenges, and connect with friends. Always free to play.",
-  applicationName: "TurnFlip",
+  description: SITE_CONFIG.description,
+  applicationName: SITE_CONFIG.name,
+  openGraph: {
+    type: "website",
+    siteName: SITE_CONFIG.name,
+    title: SITE_CONFIG.name,
+    description: SITE_CONFIG.description,
+    locale: SITE_CONFIG.locale,
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_CONFIG.name,
+    description: SITE_CONFIG.description,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    {
+      media: "(prefers-color-scheme: light)",
+      color: SITE_CONFIG.themeColors.light,
+    },
+    {
+      media: "(prefers-color-scheme: dark)",
+      color: SITE_CONFIG.themeColors.dark,
+    },
+  ],
 };
 
 type RootLayoutProps = Readonly<{
@@ -35,7 +67,7 @@ type RootLayoutProps = Readonly<{
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
-      lang="en"
+      lang={SITE_CONFIG.language}
       className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >

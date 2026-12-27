@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import { AppNavigation } from "./app-navigation";
 
 export function AppSidebar() {
@@ -10,7 +12,19 @@ export function AppSidebar() {
         bg-sidebar text-sidebar-foreground lg:block
       "
     >
-      <AppNavigation className="p-4" />
+      <Suspense fallback={<NavigationFallback />}>
+        <AppNavigation className="p-4" />
+      </Suspense>
     </aside>
+  );
+}
+
+function NavigationFallback() {
+  return (
+    <div aria-hidden="true" className="space-y-3 p-4">
+      {Array.from({ length: 6 }, (_, index) => (
+        <div key={index} className="h-11 rounded-lg bg-sidebar-accent/50" />
+      ))}
+    </div>
   );
 }
