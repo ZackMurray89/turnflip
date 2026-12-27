@@ -1,0 +1,30 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#3f3f46"/>
+      <stop offset="1" stop-color="#18181b"/>
+    </linearGradient>
+
+    <pattern id="board" width="72" height="72" patternUnits="userSpaceOnUse">
+      <rect width="72" height="72" fill="#a1a1aa"/>
+      <path d="M0 0H36V36H0ZM36 36H72V72H36Z" fill="#52525b"/>
+    </pattern>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#background)"/>
+  <circle cx="320" cy="180" r="145" fill="#fff" opacity=".035"/>
+
+  <g transform="translate(320 260) scale(1 .4) rotate(45)">
+    <rect x="-144" y="-144" width="288" height="288" fill="url(#board)"/>
+  </g>
+
+  <g fill="#e4e4e7" transform="translate(155 45)">
+    <path d="M25 200H145V220H25Z M40 180H130L145 200H25Z M48 168L65 88H105L122 168Z M55 78H115V95H55Z"/>
+    <circle cx="85" cy="45" r="35"/>
+  </g>
+
+  <g fill="#71717a" stroke="#a1a1aa" stroke-width="2" transform="translate(330 38)">
+    <path d="M15 200H155V220H15Z M30 180H140L155 200H15Z M45 88H125L115 180H55Z M25 35H55V60H72V35H98V60H115V35H145V75L125 95H45L25 75Z"/>
+  </g>
+</svg>

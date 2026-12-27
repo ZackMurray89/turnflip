@@ -1,5 +1,5 @@
 {
-  "$schema": "https://turborepo.dev/schema.json",
+  "$schema": "https://turbo.build/schema.json",
   "globalDependencies": [
     "packages/config/typescript/*.json",
     "packages/config/eslint/*.mjs",
@@ -9,7 +9,9 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "dist/**"]
+      "outputs": [".next/**", "!.next/cache/**", "!.next/dev/**", "dist/**"],
+      "env": ["NEXT_PUBLIC_SITE_URL", "ALLOW_SEARCH_INDEXING"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"]
     },
     "dev": {
       "cache": false,
@@ -31,7 +33,7 @@
     },
     "test:coverage": {
       "dependsOn": ["^test"],
-      "outputs": ["converge/**"]
+      "outputs": ["coverage/**"]
     }
   }
 }
